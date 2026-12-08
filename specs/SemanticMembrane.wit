@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: Apache-2.0 OR CC0-1.0
+// Canonical open protocol IDL mirrored from weiyangzen/vex (PLT-018).
+// Out-of-process DOM/AXTree semantic extraction & deterministic coordinate actions.
+
+package vex:semantic-membrane@0.1.0;
+
+interface types {
+  enum taint-label {
+    trusted-user,
+    sanitized-schema,
+    untrusted-web,
+    untrusted-mail,
+  }
+
+  record rect-f32 {
+    x: f32,
+    y: f32,
+    width: f32,
+    height: f32,
+  }
+
+  record semantic-node {
+    node-id: u64,
+    role: string,
+    accessible-name: string,
+    bounds: rect-f32,
+    interactive: bool,
+    taint: taint-label,
+  }
+
+  record semantic-diff {
+    frame-epoch: u64,
+    origin-hash: list<u8>,
+    added-or-updated: list<semantic-node>,
+    removed-ids: list<u64>,
+  }
+
+  variant action-intent {
+    click(u64),
+    type-text(tuple<u64, string>),
+    scroll(tuple<f32, f32>),
+    navigate(string),
+  }
+
+  record action-result {
+    frame-epoch: u64,
+    applied: bool,
+    blocked-reason: option<string>,
+  }
+}
+
+interface membrane {
+  use types.{semantic-diff, action-intent, action-result};
+
+  /// Capture a rate-limited, taint-labeled semantic snapshot delta from a sandboxed pane.
+  snapshot-diff: func(since-epoch: u64) -> result<semantic-diff, string>;
+
+  /// Request a deterministic coordinate/node action subject to IFC & egress policy checks.
+  dispatch-action: func(intent: action-intent, expected-epoch: u64) -> result<action-result, string>;
+}
+
+world semantic-membrane-host {
+  export membrane;
+}

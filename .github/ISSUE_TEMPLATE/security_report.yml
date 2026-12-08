@@ -1,0 +1,16 @@
+name: Non-Sensitive Security Hardening Suggestion
+description: Suggest a defense-in-depth improvement (for actual vulnerabilities, use Private Security Advisories!)
+title: "[Hardening]: "
+labels: ["security-hardening"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **STOP**: If you have found an exploitable vulnerability, sandbox escape, or CometJacking bypass, **do NOT submit this form** — use GitHub Private Vulnerability Reporting in the Security tab instead.
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Hardening Proposal
+      placeholder: "Describe the proposed defense-in-depth control or benchmark test case..."
+    validations:
+      required: true

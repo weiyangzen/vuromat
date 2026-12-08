@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: Apache-2.0 OR CC0-1.0
+// Canonical open protocol IDL mirrored from weiyangzen/vex (PLT-018).
+// Hardware-signed single-use Human-in-the-Loop (HITL) approval receipt.
+
+package vex:hitl-signed-receipt@0.1.0;
+
+interface types {
+  enum authenticator-kind {
+    touch-id,
+    passkey-webauthn,
+    yubikey-fido2,
+    hardware-enclave,
+  }
+
+  enum risk-tier {
+    standard,
+    external-recipient,
+    financial-or-iban,
+    destructive-mutation,
+  }
+
+  record hitl-proposal {
+    approval-id: string,
+    action-kind: string,
+    target-summary: string,
+    payload-sha256: list<u8>,
+    risk: risk-tier,
+    expires-at-unix-ms: u64,
+  }
+
+  record hitl-signed-receipt {
+    approval-id: string,
+    payload-sha256: list<u8>,
+    single-use-nonce: list<u8>,
+    authenticator: authenticator-kind,
+    public-key-id: string,
+    signature-bytes: list<u8>,
+    signed-at-unix-ms: u64,
+    expires-at-unix-ms: u64,
+  }
+
+  enum verify-error {
+    expired,
+    payload-hash-mismatch,
+    nonce-already-consumed,
+    invalid-signature,
+    untrusted-authenticator,
+  }
+}
+
+interface hitl-verifier {
+  use types.{hitl-signed-receipt, verify-error};
+
+  /// Deterministically verifies signature, payload_sha256 binding, expiry, and single-use nonce.
+  verify-and-consume: func(
+    receipt: hitl-signed-receipt,
+    actual-payload-sha256: list<u8>,
+    now-unix-ms: u64,
+  ) -> result<bool, verify-error>;
+}
+
+world hitl-receipt-verifier {
+  export hitl-verifier;
+}

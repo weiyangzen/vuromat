@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: Apache-2.0 OR CC0-1.0
+// Canonical open protocol IDL mirrored from weiyangzen/vex (PLT-018).
+// Capability-attenuated agent permission & egress manifest.
+
+package vex:agent-capability-manifest@0.1.0;
+
+interface types {
+  enum llm-role {
+    quarantined-reader,
+    privileged-planner,
+  }
+
+  enum resource-scope {
+    read-sanitized-schema-only,
+    propose-draft-only,
+    hitl-gated-write,
+    local-soa-query,
+  }
+
+  record egress-rule {
+    allowed-hosts: list<string>,
+    allow-dynamic-tainted-urls: bool,
+    allow-raw-ip-literals: bool,
+  }
+
+  record resource-quota {
+    max-memory-bytes: u64,
+    max-cpu-ms-per-turn: u64,
+    max-concurrent-workers: u32,
+  }
+
+  record capability-manifest {
+    manifest-version: string,
+    agent-id: string,
+    role: llm-role,
+    scopes: list<resource-scope>,
+    egress: egress-rule,
+    quota: resource-quota,
+    require-hitl-receipt-for-writes: bool,
+  }
+}
+
+interface policy {
+  use types.{capability-manifest};
+
+  /// Validates that Quarantined Readers have zero write/egress scopes and writes require HITL.
+  validate-manifest: func(manifest: capability-manifest) -> result<bool, string>;
+}
+
+world capability-policy-host {
+  export policy;
+}

@@ -1,0 +1,52 @@
+name: Bug Report
+description: Report a bug in an official VMAT binary release
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue with **VMAT**. For security vulnerabilities, please use our private Security Advisory channel instead.
+  - type: input
+    id: version
+    attributes:
+      label: VMAT Release Version & SHA-256
+      placeholder: "e.g. v0.1.0 (macOS arm64)"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS (Apple Silicon / arm64)
+        - macOS (Intel / x86_64)
+        - Windows 11 (x64 / arm64)
+        - Linux (x86_64 / arm64)
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected Plane / Surface
+      options:
+        - Plane A (VexSurface / GPUI)
+        - Plane B (CompatPane / Legacy Web)
+        - MailDeck (ZenMail Client SPI v2 / HTML Reader)
+        - Agentic Swarm / HITL Drawer
+        - Installer / TUF Auto-Updater
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction Steps
+      placeholder: "1. Launch VMAT...\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
