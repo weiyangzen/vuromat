@@ -1,20 +1,20 @@
-# VMAT Licensing Notice
+# VuroMat Licensing Notice
 
 Copyright (c) 2026 Zenkit Labs. All rights reserved.
 
-## 1. VMAT Commercial Binary Distribution License
+## 1. VuroMat Commercial Binary Distribution License
 
-VMAT binary installers, application bundles, and proprietary runtime components
-distributed via GitHub Releases of `weiyangzen/vmat` are closed-source commercial
+VuroMat binary installers, application bundles, and proprietary runtime components
+distributed via GitHub Releases of `weiyangzen/vuromat` are closed-source commercial
 software owned by Zenkit Labs. Active development occurs privately in
-`zenkit-labs/vmat`.
+`zenkit-labs/vuromat`.
 
 Unless you have entered into a separate Commercial or Enterprise License Agreement
 with Zenkit Labs:
-- You may download and evaluate officially published VMAT binary releases solely
+- You may download and evaluate officially published VuroMat binary releases solely
   for personal or internal evaluation in accordance with the accompanying EULA.
 - You may not reverse engineer, decompile, disassemble, redistribute, sublicense,
-  or create derivative works of VMAT commercial binaries except to the extent
+  or create derivative works of VuroMat commercial binaries except to the extent
   expressly permitted by mandatory applicable law or open-source component notices
   shipped inside each binary bundle.
 
@@ -29,8 +29,8 @@ are dual-licensed under the **Apache License, Version 2.0**
 (https://www.apache.org/licenses/LICENSE-2.0) and **CC0 1.0 Universal**
 (https://creativecommons.org/publicdomain/zero/1.0/), at your option.
 
-## 3. Upstream Open-Source Engine (`weiyangzen/vex`)
+## 3. Upstream Open-Source Engine (`weiyangzen/vuro`)
 
-The underlying `Vex` language and `VexCore` runtime are developed publicly in
-`weiyangzen/vex` under the **Apache License, Version 2.0** with zero copyleft
+The underlying `Vuro` language and `VuroCore` runtime are developed publicly in
+`weiyangzen/vuro` under the **Apache License, Version 2.0** with zero copyleft
 dependencies.

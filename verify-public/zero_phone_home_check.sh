@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0 OR CC0-1.0
-# Public Zero-Phone-Home Egress Auditor for VMAT offline mode.
-# Verifies that an offline-licensed VMAT process makes ZERO outbound connections
+# Public Zero-Phone-Home Egress Auditor for VuroMat offline mode.
+# Verifies that an offline-licensed VuroMat process makes ZERO outbound connections
 # to vendor domains (egress_to_vendor == 0).
 
 set -euo pipefail
 
-VENDOR_PATTERN="${VMAT_VENDOR_REGEX:-(zenkitlabs\.com|vmat\.app|telemetry\.|analytics\.)}"
+VENDOR_PATTERN="${VUROMAT_VENDOR_REGEX:-(zenkitlabs\.com|vuromat\.app|telemetry\.|analytics\.)}"
 PROCESS_NAME="${1:-}"
 
 usage() {
@@ -17,14 +17,14 @@ Usage:
 
 Examples:
   ./zero_phone_home_check.sh --self-test
-  ./zero_phone_home_check.sh VMAT 15
+  ./zero_phone_home_check.sh VuroMat 15
 EOF
 }
 
 if [[ "$PROCESS_NAME" == "--self-test" ]]; then
   echo "[self-test] Checking regex matcher against simulated clean and dirty socket logs..."
-  CLEAN_LOG="VMAT 1234 user 12u IPv4 0x01 0t0 TCP 127.0.0.1:54321->127.0.0.1:8080 (ESTABLISHED)"
-  DIRTY_LOG="VMAT 1234 user 13u IPv4 0x02 0t0 TCP 192.168.1.5:54322->api.zenkitlabs.com:443 (ESTABLISHED)"
+  CLEAN_LOG="VuroMat 1234 user 12u IPv4 0x01 0t0 TCP 127.0.0.1:54321->127.0.0.1:8080 (ESTABLISHED)"
+  DIRTY_LOG="VuroMat 1234 user 13u IPv4 0x02 0t0 TCP 192.168.1.5:54322->api.zenkitlabs.com:443 (ESTABLISHED)"
   if printf '%s\n' "$CLEAN_LOG" | grep -Eiq "$VENDOR_PATTERN"; then
     echo "FAIL: clean loopback line matched vendor pattern" >&2
     exit 1

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0 OR CC0-1.0
-// Canonical open protocol IDL mirrored from weiyangzen/vex (PLT-018).
+// Canonical open protocol IDL mirrored from weiyangzen/vuro (PLT-018).
 // Capability-attenuated agent permission & egress manifest.
 
-package vex:agent-capability-manifest@0.1.0;
+package vuro:agent-capability-manifest@0.1.0;
 
 interface types {
   enum llm-role {

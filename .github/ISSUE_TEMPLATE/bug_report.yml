@@ -1,16 +1,16 @@
 name: Bug Report
-description: Report a bug in an official VMAT binary release
+description: Report a bug in an official VuroMat binary release
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting an issue with **VMAT**. For security vulnerabilities, please use our private Security Advisory channel instead.
+        Thanks for reporting an issue with **VuroMat**. For security vulnerabilities, please use our private Security Advisory channel instead.
   - type: input
     id: version
     attributes:
-      label: VMAT Release Version & SHA-256
+      label: VuroMat Release Version & SHA-256
       placeholder: "e.g. v0.1.0 (macOS arm64)"
     validations:
       required: true
@@ -30,7 +30,7 @@ body:
     attributes:
       label: Affected Plane / Surface
       options:
-        - Plane A (VexSurface / GPUI)
+        - Plane A (VuroSurface / GPUI)
         - Plane B (CompatPane / Legacy Web)
         - MailDeck (ZenMail Client SPI v2 / HTML Reader)
         - Agentic Swarm / HITL Drawer
@@ -41,7 +41,7 @@ body:
     id: repro
     attributes:
       label: Reproduction Steps
-      placeholder: "1. Launch VMAT...\n2. ..."
+      placeholder: "1. Launch VuroMat...\n2. ..."
     validations:
       required: true
   - type: textarea

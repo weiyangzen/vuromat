@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0 OR CC0-1.0
-// Canonical open protocol IDL mirrored from weiyangzen/vex (PLT-018).
+// Canonical open protocol IDL mirrored from weiyangzen/vuro (PLT-018).
 // Out-of-process DOM/AXTree semantic extraction & deterministic coordinate actions.
 
-package vex:semantic-membrane@0.1.0;
+package vuro:semantic-membrane@0.1.0;
 
 interface types {
   enum taint-label {

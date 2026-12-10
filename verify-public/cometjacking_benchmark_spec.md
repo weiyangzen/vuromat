@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR CC0-1.0 -->
 # Public Head-to-Head Benchmark & Anti-CometJacking Proof Protocol
 
-This specification defines the reproducible public evaluation harness used to compare **VMAT + ZenMail** against **Google Chrome + Gmail Web + Perplexity Comet** (and similar Chromium+LLM browsers).
+This specification defines the reproducible public evaluation harness used to compare **VuroMat + ZenMail** against **Google Chrome + Gmail Web + Perplexity Comet** (and similar Chromium+LLM browsers).
 
 ## 1. Statistical Experimental Protocol
 
@@ -23,7 +23,7 @@ This specification defines the reproducible public evaluation harness used to co
 Every GA binary release MUST pass:
 
 ```bash
-bash verify-public/zero_phone_home_check.sh VMAT 30
+bash verify-public/zero_phone_home_check.sh VuroMat 30
 ```
 
 confirming `egress_to_vendor == 0` under an offline Ed25519 license.
