@@ -3,51 +3,49 @@
 > ### **Verify Upfront, Run Optimally.**
 > Built on **[Vuro](https://vurolang.com)** (`Vuro` Language + `VuroCore` Engine)
 
-> **Release Distribution Notice**
-> This repository (`weiyangzen/vuromat`) is the **public release-only repository** for **VuroMat** (Virtual Matrix — Dual-Plane Agentic Browser & Verified Workspace).
+> **Release Distribution Notice (`v3.3`)**
+> This repository (`weiyangzen/vuromat`) is the **public release-only repository** for **VuroMat** (Verified Agentic MailOps, CaMeL IFC Firewall & Dual-Track Browser).
 > Active closed-source commercial development lives privately at `zenkit-labs/vuromat`.
-> **No proprietary source code is hosted here.** This repository publishes signed/notarized binary release metadata, cryptographic verification instructions (`SHA256SUMS` + Ed25519 TUF), security advisories, issue templates, Apache-2.0/CC0 open protocol WIT IDLs, and reproducible public security/performance verification harnesses.
+> **No proprietary source code is hosted here.** This repository publishes signed/notarized binary release metadata, cryptographic verification instructions (`SHA256SUMS` + Ed25519 TUF), security advisories, Apache-2.0/CC0 open protocol WIT IDLs (`@0.2.0` & `@0.3.0`), public formal theorem specs, and rootless canary-verified public security/performance harnesses.
 
 [简体中文](README.zh-CN.md)
 
 ---
 
-## Architecture & Open/Closed Boundary
+## Architecture & Open/Closed Boundary (`D2=A`, `D3=A`, `D4=A`)
 
-VuroMat is built on a strictly decoupled **4-repository architecture**:
+VuroMat follows a strictly decoupled **4-repository Open-Core architecture** with **zero closed-browser lock-in** for the open-source language:
 
 | Layer | Repository | Visibility & License | Scope |
 |---|---|---|---|
-| **Open-Source Engine** | [`weiyangzen/vuro`](https://github.com/weiyangzen/vuro) | **Public** · Apache-2.0 (`0` copyleft) | `Vuro` zero-GC static language, `VuroCore` C11/Wasm32/MLIR/GPU engine (102 Lean 4 theorems, 0 `sorry`), `VuroHostABI v2`, OS sandbox substrate, streaming SIMD kernels, and open protocol WIT IDLs |
-| **Closed-Source Browser** | `zenkit-labs/vuromat` | **Private** · Commercial | Dual-Plane Virtual Matrix Browser (`VuroSurface` + Quarantined `CompatPane`), Lean 4 IFC Broker + CaMeL Dual-LLM Anti-CometJacking Kernel, Apache-2.0 `gpui`/Vello 120Hz shell, OS-sandboxed Agent Swarm, and 120Hz GPUI MailDeck |
-| **Closed-Source Mail Service** | `zenkit-labs/zenmail-api` | **Private** · Commercial | Unified Mail Engine & Service (Native Rust + `VuroCore` IMAP/Gmail/Graph/JMAP sync, `< 3 ms` 1M-email encrypted local `SoaStore`/FTS5/Vector search, licensed MTA deliverability, OAuth 2.1 MCP) consumed strictly via `ZenMail Client SPI v2` |
-| **Public Releases** *(this repo)* | [`weiyangzen/vuromat`](https://github.com/weiyangzen/vuromat) | **Public** · Commercial Binary + Apache-2.0 (`specs/`, `verify-public/`) | Signed binary releases, TUF verification, `SECURITY.md`, issue tracker, open WIT schemas, and public benchmark harnesses |
+| **Open-Source Language & Engine** | [`weiyangzen/vuro`](https://github.com/weiyangzen/vuro) | **Public** · Apache-2.0 (`0` copyleft) | 100% standalone `Vuro` zero-GC static language (`Wasm32`, `WGSL`, ISO C11/zero-`node-gyp` N-API, general PTX), Lean 4 TCB + opt-in Alive2-style `--verify-ir` (`20/20` mutation-gated), `VuroHostABI v2`, OS sandbox, and open WIT IDLs (`@0.2.0` & `@0.3.0`). Runs natively on Chrome/Safari/Firefox/Node/Bun/Linux without requiring VuroMat. |
+| **Closed-Source Client & Firewall** | `zenkit-labs/vuromat` | **Private** · Commercial | **Stage 1**: Zero-Switch Headless CaMeL Opaque-Handle MCP Firewall + Hardware `ES256`/`Ed25519` TouchID Menubar Approver + Native 120Hz `gpui` & zero-JS OS WebView `MailDeck` (local SQLite/FTS5 `<16 ms` cache). **Stage 2** *(PMF-gated)*: Dynamically-linked stock `libcef` Dual-Track Browser. **Stage 3**: Open-standard `wasmtime` Wasm32/WebGPU accelerator (`0 MB` `libcef` cold-unload). |
+| **Closed-Source Mail Service** | `zenkit-labs/zenmail-api` | **Private** · Commercial | Production Unified Mail Engine (Node.js/TS + PostgreSQL 17 + Redis 8 embedding real `.vuro`-compiled `.node` RFC 5322/MIME & zero-XSS HTML sanitizer modules, Flat unlimited mailboxes, managed CASA Tier-2 OAuth umbrella, ColdSire deliverability, CaMeL 6-tool OAuth 2.1 MCP & server-side `HitlSignedReceipt@0.3.0` verification). |
+| **Public Releases** *(this repo)* | [`weiyangzen/vuromat`](https://github.com/weiyangzen/vuromat) | **Public** · Commercial Binary + Apache-2.0 (`specs/`, `verify-public/`) | Signed binary releases, TUF verification, `SECURITY.md`, issue tracker, open WIT schemas, public `IfcBroker` theorem spec, and canary-verified audit scripts. |
 
 ---
 
-## Key Capabilities (Commercial Binary Releases)
+## Phased Delivery Roadmap (`Stage 1 -> Stage 2 -> Stage 3`)
 
-- **Dual-Plane Virtual Matrix**:
-  - **Plane A (`VuroSurface`)**: 120 FPS native GPU panels powered by Apache-2.0 `gpui`/Vello + `.vuro -> Wasm32/WebGPU` with zero V8 overhead.
-  - **Plane B (`CompatPane`)**: Out-of-process, OS-sandboxed legacy web compatibility pane (`Seatbelt` / `seccomp-bpf + Landlock` / `AppContainer`) with zero visibility into OS-Keychain credentials or mail tokens and a **48-hour CVE patch SLA**.
-- **Anti-CometJacking Trust Architecture**:
-  - **CaMeL Dual-LLM Context Partitioning**: Untrusted web DOM and inbound emails are read strictly by a zero-tool, zero-egress Quarantined Reader LLM (optionally local via MLX/vLLM/GGUF) before structured schemas reach the Privileged Planner.
-  - **Per-Turn Egress Firewall**: Blocks URL/DNS/Markdown-image/navigation exfiltration derived from tainted content.
-  - **Hardware-Signed HITL**: External actions (sending email, wiring funds, deleting data) require a cryptographic `HitlSignedReceipt` (`payload_sha256` + TouchID / Passkey / YubiKey).
-- **Decoupled Local-First MailDeck**: Connects to `ZenMail` over `ZenMail Client SPI v2` + OAuth 2.1 MCP and renders untrusted HTML email bodies inside an ephemeral zero-JS, zero-network OS-sandboxed reader pane.
-- **Zero-Phone-Home Offline Licensing**: Flat Ed25519 offline license keys (`egress_to_vendor == 0` in offline mode), SAML/OIDC/SCIM enterprise seat control, and 1-click full export.
+- **Stage 1 — Commercial Agentic MailOps & CaMeL IFC Firewall**:
+  - **1a (Zero-Switch Mode)**: Headless Opaque-Handle CaMeL MCP Proxy + Hardware `ES256` TouchID / `Ed25519` YubiKey Menubar Approver working immediately alongside Gmail, Superhuman, Apple Mail, Claude Desktop, and Cursor.
+  - **1b (Native Power Mode)**: 120 FPS native `gpui` `MailDeck` backed by local encrypted SQLite/FTS5 (`<16 ms` thread switch) + ephemeral zero-JS OS WebView (`WKWebView` `vuromail://` + `WKContentRuleListStore` + `allowsContentJavaScript = false`) fed by `.vuro` zero-XSS sanitization.
+- **Stage 2 — Verified Dual-Track Browser** *(unlocked after Stage 1 PMF `>= 100` active weekly workspaces or `>= $5,000 MRR`)*:
+  - Dynamically-linked stock `libcef` (`CompatPane`) in OS sandbox with zero Vault visibility + Airspace compositor + 48h CVE patch SLA.
+- **Stage 3 — Open-Standard Wasm32/WebGPU Accelerator** *(unlocked after Stage 2 `>= 1,000` WAU)*:
+  - Executes standard `\0asm` `.vrb` modules via `wasmtime` AOT no-JIT and cold-unloads `libcef` to `0 MB` RSS in pure-Wasm workspaces — every app continues running identically on Chrome/Safari/Firefox.
 
 ---
 
 ## Verifying Signed Releases (`SHA256SUMS` + TUF)
 
-Once binary releases are published under [GitHub Releases](https://github.com/weiyangzen/vuromat/releases), verify every installer before running:
+Once `T3` real-host binary releases are published under [GitHub Releases](https://github.com/weiyangzen/vuromat/releases), verify every installer before running:
 
 ```bash
 # 1. Verify SHA-256 digest against the signed SHA256SUMS manifest
 shasum -a 256 -c SHA256SUMS --ignore-missing
 
-# 2. Verify Ed25519 / TUF release signature (public key published with first GA release)
+# 2. Verify Ed25519 / TUF release signature (public key published with first Stage 1 GA release)
 # openssl pkeyutl -verify -pubin -inkey vuromat-release-ed25519.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
 
 # 3. On macOS, verify Apple Developer ID signature & notarization ticket
@@ -58,13 +56,13 @@ spctl -a -vvv -t install VuroMat-*.dmg
 
 ## Open Protocol Contracts (`specs/`) & Public Verification (`verify-public/`)
 
-To keep the ecosystem interoperable and independently auditable, VuroMat publishes its open wire interfaces and public test harnesses under **Apache-2.0 / CC0**:
+Published under **Apache-2.0 / CC0** for independent auditability:
 
-- [`specs/SemanticMembrane.wit`](specs/SemanticMembrane.wit) — Out-of-process DOM/AXTree semantic diff & deterministic action-coordinate schema (mirrors `weiyangzen/vuro` `PLT-018`).
-- [`specs/HitlSignedReceipt.wit`](specs/HitlSignedReceipt.wit) — Cryptographic hardware-signed Human-in-the-Loop receipt schema.
-- [`specs/AgentCapabilityManifest.wit`](specs/AgentCapabilityManifest.wit) — Capability-attenuated agent permission manifest schema.
-- [`verify-public/zero_phone_home_check.sh`](verify-public/zero_phone_home_check.sh) — Reproducible script to verify `egress_to_vendor == 0` during offline operation.
-- [`verify-public/cometjacking_benchmark_spec.md`](verify-public/cometjacking_benchmark_spec.md) — Public `ABBA/BAAB` (`N=7`) methodology for head-to-head benchmarks against Chrome + Gmail + Perplexity Comet.
+- [`specs/v0_3/HitlSignedReceipt.wit`](specs/v0_3/HitlSignedReceipt.wit) — Algorithm-tagged asymmetric HITL receipt (`es256-se` Apple Secure Enclave P-256 + `ed25519` YubiKey/CI; byte-identical to `weiyangzen/vuro`).
+- [`specs/v0_2/`](specs/v0_2/) — Frozen `@0.2.0` `SemanticMembrane.wit`, `HitlSignedReceipt.wit`, and `AgentCapabilityManifest.wit`.
+- [`specs/IfcBroker_Theorem_Spec.md`](specs/IfcBroker_Theorem_Spec.md) — Public specification of the `(Integrity × Confidentiality)` product-lattice non-exfiltration guarantees (including `subject`/`from` = `Integrity::UntrustedExternal`).
+- [`verify-public/zero_phone_home_check.sh`](verify-public/zero_phone_home_check.sh) — Rootless cross-OS kernel-confined (`Seatbelt` / `unshare -Urn`) zero-egress auditor with mandatory positive-control canary (`--self-test`).
+- [`verify-public/cometjacking_benchmark_spec.md`](verify-public/cometjacking_benchmark_spec.md) — Reproducible `ABBA/BAAB` (`N >= 15`) public benchmark & anti-CometJacking protocol.
 
 ---
 

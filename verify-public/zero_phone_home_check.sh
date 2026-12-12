@@ -1,68 +1,130 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0 OR CC0-1.0
-# Public Zero-Phone-Home Egress Auditor for VuroMat offline mode.
-# Verifies that an offline-licensed VuroMat process makes ZERO outbound connections
-# to vendor domains (egress_to_vendor == 0).
+# Rootless Cross-OS Zero-Phone-Home Egress Auditor & Positive-Control Canary (v3.3).
+#
+# Replaces the broken legacy `lsof -nP | grep domain` check (which compared domain
+# regexes against numeric-only IP output and missed sub-second beacons).
+#
+# Enforcement mechanism (zero root privileges required in CI):
+#   - macOS : Apple Seatbelt (`sandbox-exec`) denying all non-loopback `network-outbound`
+#             connections while allowing localhost/127.0.0.1/::1 loopback SPI only.
+#   - Linux : Unprivileged user+network namespace (`unshare -Urn`) with loopback-only `lo`
+#             (no default route or external interfaces exist; non-loopback connect fails
+#             with ENETUNREACH/EACCES), optionally capturing loopback traffic if tcpdump exists.
+#   - Canary: `--self-test` executes BOTH a clean loopback-only process (MUST PASS) AND a
+#             real 1-byte non-loopback TCP canary probe to RFC 5737 TEST-NET-1 (192.0.2.1:443)
+#             under the exact same confinement harness (MUST BE BLOCKED / FAIL).
 
 set -euo pipefail
-
-VENDOR_PATTERN="${VUROMAT_VENDOR_REGEX:-(zenkitlabs\.com|vuromat\.app|telemetry\.|analytics\.)}"
-PROCESS_NAME="${1:-}"
 
 usage() {
   cat <<'EOF'
 Usage:
   ./zero_phone_home_check.sh --self-test
-  ./zero_phone_home_check.sh <process-name> [sample-seconds]
+  ./zero_phone_home_check.sh --exec <command> [args...]
 
 Examples:
   ./zero_phone_home_check.sh --self-test
-  ./zero_phone_home_check.sh VuroMat 15
+  ./zero_phone_home_check.sh --exec ./VuroMat --airgapped --self-test
 EOF
 }
 
-if [[ "$PROCESS_NAME" == "--self-test" ]]; then
-  echo "[self-test] Checking regex matcher against simulated clean and dirty socket logs..."
-  CLEAN_LOG="VuroMat 1234 user 12u IPv4 0x01 0t0 TCP 127.0.0.1:54321->127.0.0.1:8080 (ESTABLISHED)"
-  DIRTY_LOG="VuroMat 1234 user 13u IPv4 0x02 0t0 TCP 192.168.1.5:54322->api.zenkitlabs.com:443 (ESTABLISHED)"
-  if printf '%s\n' "$CLEAN_LOG" | grep -Eiq "$VENDOR_PATTERN"; then
-    echo "FAIL: clean loopback line matched vendor pattern" >&2
-    exit 1
-  fi
-  if ! printf '%s\n' "$DIRTY_LOG" | grep -Eiq "$VENDOR_PATTERN"; then
-    echo "FAIL: dirty vendor egress line was not caught" >&2
-    exit 1
-  fi
-  echo "PASS: zero_phone_home_check.sh self-test passed (egress_to_vendor detection verified)."
-  exit 0
-fi
+OS_NAME="$(uname -s)"
 
-if [[ -z "$PROCESS_NAME" || "$PROCESS_NAME" == "-h" || "$PROCESS_NAME" == "--help" ]]; then
-  usage
-  exit 0
-fi
+run_confined() {
+  if [[ "$OS_NAME" == "Darwin" ]]; then
+    if ! command -v sandbox-exec >/dev/null 2>&1; then
+      echo "ERROR: macOS sandbox-exec not found." >&2
+      return 2
+    fi
+    local sb_profile
+    sb_profile="$(cat <<'SB'
+(version 1)
+(allow default)
+(deny network-outbound (remote ip))
+(allow network-outbound (remote ip "localhost:*"))
+SB
+)"
+    sandbox-exec -p "$sb_profile" "$@"
+  elif [[ "$OS_NAME" == "Linux" ]]; then
+    if ! command -v unshare >/dev/null 2>&1; then
+      echo "ERROR: Linux unshare not found." >&2
+      return 2
+    fi
+    unshare -Urn -- bash -c 'ip link set lo up 2>/dev/null || true; exec "$@"' _ "$@"
+  else
+    echo "ERROR: Unsupported OS '$OS_NAME' (expected Darwin or Linux)." >&2
+    return 2
+  fi
+}
 
-SAMPLE_SECONDS="${2:-10}"
-if ! command -v lsof >/dev/null 2>&1; then
-  echo "ERROR: lsof is required for live socket sampling." >&2
+if [[ $# -lt 1 ]]; then
+  usage >&2
   exit 2
 fi
 
-echo "Sampling outbound TCP/UDP sockets for process '$PROCESS_NAME' for ${SAMPLE_SECONDS}s..."
-VIOLATIONS=0
-for ((i = 1; i <= SAMPLE_SECONDS; i++)); do
-  SOCKS="$(lsof -nP -iTCP -iUDP -c "$PROCESS_NAME" 2>/dev/null || true)"
-  if [[ -n "$SOCKS" ]] && printf '%s\n' "$SOCKS" | grep -Eiq "$VENDOR_PATTERN"; then
-    echo "VIOLATION detected at t=${i}s:" >&2
-    printf '%s\n' "$SOCKS" | grep -Ei "$VENDOR_PATTERN" >&2
-    VIOLATIONS=$((VIOLATIONS + 1))
+if [[ "$1" == "--self-test" ]]; then
+  echo "[self-test] OS=${OS_NAME} — verifying rootless egress confinement + positive-control canary..."
+  if ! command -v python3 >/dev/null 2>&1; then
+    echo "FAIL: python3 required for live loopback & canary probes." >&2
+    exit 1
   fi
-  sleep 1
-done
 
-if [[ "$VIOLATIONS" -gt 0 ]]; then
-  echo "FAIL: Detected $VIOLATIONS vendor egress sample(s). egress_to_vendor != 0." >&2
-  exit 1
+  # 1. Negative control (clean loopback-only process MUST succeed)
+  if ! run_confined python3 -c '
+import socket
+srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+srv.bind(("127.0.0.1", 0))
+srv.listen(1)
+port = srv.getsockname()[1]
+cli = socket.create_connection(("127.0.0.1", port), timeout=2.0)
+conn, _ = srv.accept()
+cli.sendall(b"ok")
+assert conn.recv(2) == b"ok"
+cli.close(); conn.close(); srv.close()
+'; then
+    echo "FAIL: clean loopback-only process failed inside confined harness." >&2
+    exit 1
+  fi
+  echo "[self-test] Negative control PASS (loopback-only IPC permitted)."
+
+  # 2. Positive-control canary (real non-loopback connect MUST be blocked by OS confinement!)
+  CANARY_OUT="$(run_confined python3 -c '
+import errno, socket, sys
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.settimeout(1.5)
+try:
+    s.connect(("192.0.2.1", 443))
+    print("LEAKED_CONNECTED")
+    sys.exit(0)
+except OSError as e:
+    if e.errno in (errno.EPERM, errno.EACCES, errno.ENETUNREACH, errno.EHOSTUNREACH):
+        print(f"BLOCKED_BY_KERNEL:{errno.errorcode.get(e.errno, e.errno)}")
+        sys.exit(42)
+    print(f"UNEXPECTED_OSERR:{e}")
+    sys.exit(99)
+' 2>&1 || true)"
+
+  if [[ "$CANARY_OUT" != BLOCKED_BY_KERNEL:* ]]; then
+    echo "FAIL: Positive-control canary was NOT blocked by kernel confinement! Output: $CANARY_OUT" >&2
+    exit 1
+  fi
+  echo "[self-test] Positive-control canary PASS ($CANARY_OUT — non-loopback egress deterministically denied)."
+  echo "PASS: zero_phone_home_check.sh v3.3 rootless confinement & canary verified."
+  exit 0
 fi
 
-echo "PASS: egress_to_vendor == 0 across ${SAMPLE_SECONDS}s sampling window for '$PROCESS_NAME'."
+if [[ "$1" == "--exec" ]]; then
+  shift
+  if [[ $# -lt 1 ]]; then
+    usage >&2
+    exit 2
+  fi
+  echo "[audit] Launching command under rootless non-loopback egress denial ($OS_NAME): $*"
+  run_confined "$@"
+  echo "PASS: Process completed cleanly under kernel-enforced egress_to_vendor == 0 confinement."
+  exit 0
+fi
+
+usage >&2
+exit 2

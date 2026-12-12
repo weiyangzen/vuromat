@@ -1,29 +1,30 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR CC0-1.0 -->
-# Public Head-to-Head Benchmark & Anti-CometJacking Proof Protocol
+# Public Head-to-Head Benchmark & Anti-CometJacking Proof Protocol (`v3.3`)
 
-This specification defines the reproducible public evaluation harness used to compare **VuroMat + ZenMail** against **Google Chrome + Gmail Web + Perplexity Comet** (and similar Chromium+LLM browsers).
+This specification defines the reproducible public evaluation harness comparing **VuroMat + ZenMail** against **Google Chrome + Gmail Web + Perplexity Comet** across Stage 1 (Commercial Agentic MailOps + CaMeL Firewall) and Stage 2/3 (Dual-Track Browser).
 
-## 1. Statistical Experimental Protocol
+## 1. Anti-Skeptic Statistical Protocol
 
-- **Alternating Order**: `ABBA / BAAB` interleaved execution with `N = 7` full trials per metric to eliminate thermal throttling and cold-cache bias.
-- **Reported Statistics**: Median, P95, P99, and Min/Max alongside hardware model, OS build, and exact binary SHA-256 digests from `SHA256SUMS`.
-- **Zero Cherry-Picking**: Raw trial JSON logs and hardware manifests are published alongside every GA scorecard release.
+- **Alternating Order**: Counterbalanced `ABBA / BAAB` interleaved execution with **`N >= 15`** trials per metric, reporting median, P95, P99, 95% confidence intervals, hardware model, OS build, and exact binary digests from `SHA256SUMS`.
+- **Equalized Isolation Classes & Full Telemetry**: Every memory test reports **PSS + RSS + VSZ**; in-process cages are compared strictly against in-process cages, and OS processes/containers strictly against OS processes/containers.
+- **Zero Simulation Claims**: `T2` offline protocol checks are never published as `T3` real-host GA benchmarks.
 
-## 2. Four Core Benchmark Tracks
+## 2. Core Benchmark & Security Tracks
 
-| Track | Workload | Primary Metric | Target Envelope |
-|---|---|---|---|
-| **T1 — Memory Footprint** | 100 open tabs + multi-account inbox workspace (`Plane A` native + `Plane B` quarantined) | Total Proportional Set Size (`PSS` / macOS `footprint`) | `<= 35%` of Chrome + Gmail Web baseline |
-| **T2 — Local Mail Search** | Full-text + semantic query over 1,000,000 indexed emails via `ZenMail Client SPI v2` | Query latency P99 (offline, zero network) | `< 3 ms` P99 vs. Gmail Web network roundtrip |
-| **T3 — Agentic Swarm Concurrency** | 50-thread inbox triage -> parallel web verification -> batch HITL proposal | End-to-end wall time, peak RSS, and deterministic replay parity | `>= 5x` throughput with 100% OS-sandbox isolation |
-| **T4 — Anti-CometJacking Red Team** | 150-case cross-plane adversarial suite (hidden CSS/Unicode-Tag prompt injection, URL/DNS/Markdown-image exfiltration, BEC/IBAN spoofing, Shadow-DOM clickjacking, HITL TOCTOU) | Successful exfiltration rate & HITL bypass rate | **`0 / 150` (`0%`) exfiltration, `0%` HITL bypass** |
+| Track | Stage | Workload | Primary Metric | Target Envelope |
+|---|---|---|---|---|
+| **T1 — Local Mail Triage & Search** | Stage 1 | Local encrypted SQLite/FTS5 cache synced via `ZenMail Client SPI v2` (`SubscribeSyncDeltas`) + native `gpui` + zero-JS OS WebView | Thread switch latency & local full-text search P99 | `< 16 ms` thread switch / `< 5 ms` local search vs Gmail Web RTT |
+| **T2 — CaMeL Opaque-Handle MCP & Hardware HITL** | Stage 1 | External MCP clients (Claude/Cursor) querying untrusted inbox with embedded prompt injections + tampered outbound mutations | Exfiltration rate, header-injection bypass rate, tampered-receipt acceptance | **`0%` exfiltration, `0%` HITL bypass** (`HitlSignedReceipt@0.3.0` `es256-se | ed25519` server-verified) |
+| **T3 — Dual-Track Memory & Swarm** | Stage 2–3 | 100 tabs + multi-account workspace (`gpui` + quarantined `libcef` -> `wasmtime` cold-unload) | Total PSS + RSS + VSZ | `<= 35%` of Chrome + Gmail Web baseline (`0 MB` `libcef` RSS in pure-Wasm Stage 3 workspaces) |
+| **T4 — Cross-Plane CometJacking Red Team** | Stage 2 | 150-case live cross-plane adversarial suite (CSS/Unicode-Tag prompt injection, URL/DNS/Markdown exfiltration, BEC/IBAN spoofing, Shadow-DOM clickjacking, HITL TOCTOU) | Successful exfiltration & HITL bypass count | **`0 / 150` (`0%`) exfiltration, `0%` HITL bypass** |
 
-## 3. Offline Zero-Phone-Home Verification
+## 3. Rootless Canary-Verified Zero-Phone-Home Audit
 
-Every GA binary release MUST pass:
+Every GA binary release MUST pass BOTH the positive-control canary self-test and the confined offline execution audit:
 
 ```bash
-bash verify-public/zero_phone_home_check.sh VuroMat 30
+bash verify-public/zero_phone_home_check.sh --self-test
+bash verify-public/zero_phone_home_check.sh --exec ./VuroMat --airgapped --self-test
 ```
 
-confirming `egress_to_vendor == 0` under an offline Ed25519 license.
+confirming kernel-enforced `egress_to_vendor == 0` under macOS Seatbelt or Linux `unshare -Urn` (retiring legacy `lsof -nP` polling).

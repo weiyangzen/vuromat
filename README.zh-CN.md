@@ -3,68 +3,45 @@
 > ### **Verify Upfront, Run Optimally.** — 前置验证，极致运行。
 > 基于 **[Vuro](https://vurolang.com)**（`Vuro` 语言 + `VuroCore` 引擎）构建
 
-> **闭源商业分发声明**
-> 本仓库（`weiyangzen/vuromat`）是 **VuroMat**（Virtual Matrix — 双平面 Agentic 浏览器与可验证工作台）的**公开 Release-Only 分发仓库**。
+> **闭源商业分发声明（`v3.3`）**
+> 本仓库（`weiyangzen/vuromat`）是 **VuroMat**（可验证 Agentic 邮件工作台、CaMeL IFC 防火墙与双轨浏览器）的**公开 Release-Only 分发仓库**。
 > 闭源商业研发位于私有仓库 `zenkit-labs/vuromat`。
-> **本仓库不包含任何闭源源码。** 仅公开发布：签名公证的二进制发行版索引、`SHA256SUMS` + Ed25519/TUF 校验指南、安全披露与 48h CVE 公告、公开 Issue 追踪、Apache-2.0/CC0 开放协议 WIT IDL，以及可复现的公开安全/性能验证套件。
+> **本仓库不包含任何闭源源码。** 仅公开发布：签名公证的二进制发行版索引、`SHA256SUMS` + Ed25519/TUF 校验指南、安全披露与 48h CVE 公告、Apache-2.0/CC0 开放协议 WIT IDL（`@0.2.0` 与 `@0.3.0`）、公开形式化定理规范，以及免 Root 金丝雀校验的公开审计脚本。
 
 [English](README.md)
 
 ---
 
-## 四仓库解耦架构边界
+## 四仓库解耦架构边界（`D2=A`, `D3=A`, `D4=A`）
 
-VuroMat 采用彻底解耦的 **4 仓库 Open-Core 架构**：
+VuroMat 采用彻底解耦的 **4 仓库 Open-Core 架构**，开源语言**绝不锁死于闭源浏览器**：
 
 | 层级 | 仓库 | 可见性与协议 | 职责范围 |
 |---|---|---|---|
-| **开源底层引擎** | [`weiyangzen/vuro`](https://github.com/weiyangzen/vuro) | **公开** · Apache-2.0（零 Copyleft） | `Vuro` 零 GC 静态语言、`VuroCore` C11/Wasm32/MLIR/GPU 引擎（102 条 Lean 4 定理，0 `sorry`）、`VuroHostABI v2`、OS 级沙箱、SIMD 流式内核与开放 WIT 协议 |
-| **闭源浏览器本体** | `zenkit-labs/vuromat` | **私有** · 商业闭源 | 双平面虚拟矩阵浏览器（`VuroSurface` + 隔离 `CompatPane`）、Lean 4 IFC 代理 + CaMeL 双 LLM 反 CometJacking 内核、Apache-2.0 `gpui`/Vello 120Hz 壳、OS 沙箱 Agent 蜂群与 120Hz MailDeck |
-| **闭源邮件服务** | `zenkit-labs/zenmail-api` | **私有** · 商业闭源 | 统一邮件引擎与服务（Native Rust + `VuroCore` IMAP/Gmail/Graph/JMAP 同步、`< 3 ms` 100 万封本地加密 `SoaStore`/FTS5/向量检索、商业许可 MTA 送达率、OAuth 2.1 MCP），仅通过 `ZenMail Client SPI v2` 解耦对接 |
-| **公开分发仓** *(本仓)* | [`weiyangzen/vuromat`](https://github.com/weiyangzen/vuromat) | **公开** · 商业二进制许可 + Apache-2.0（`specs/`, `verify-public/`） | 签名发行版、TUF 校验、`SECURITY.md`、公开 Issue 模板、开放 WIT 契约与可复现评测脚本 |
+| **开源底层语言与引擎** | [`weiyangzen/vuro`](https://github.com/weiyangzen/vuro) | **公开** · Apache-2.0（零 Copyleft） | 100% 独立可用的 `Vuro` 零 GC 静态语言（`Wasm32`、`WGSL`、ISO C11/零 `node-gyp` N-API、通用 PTX）、Lean 4 TCB + 可选 Alive2 级 `--verify-ir`（`20/20` 变异门禁）、`VuroHostABI v2`、OS 沙箱与开放 WIT 协议（`@0.2.0` & `@0.3.0`）。在 Chrome/Safari/Firefox/Node/Bun/Linux 上完整可用。 |
+| **闭源客户端与安全防火墙** | `zenkit-labs/vuromat` | **私有** · 商业闭源 | **Stage 1**：零切换阻力无头 CaMeL 不透明句柄 MCP 防火墙 + 硬件 `ES256`/`Ed25519` TouchID 审批器 + 原生 120Hz `gpui` & 零 JS OS WebView `MailDeck`（本地加密 SQLite/FTS5 `<16 ms` 缓存）。**Stage 2** *(PMF 门禁后解锁)*：动态链接真 `libcef` 双轨浏览器。**Stage 3**：开放标准 `wasmtime` Wasm32/WebGPU 加速器（`0 MB` `libcef` 冷卸载）。 |
+| **闭源邮件服务** | `zenkit-labs/zenmail-api` | **私有** · 商业闭源 | 生产级统一邮件引擎（Node.js/TS + PostgreSQL 17 + Redis 8，内嵌真实 `.vuro` 编译的 `.node` RFC 5322/MIME 与零 XSS HTML 消毒模块、Flat 无限邮箱、预认证 CASA Tier-2 托管 OAuth 伞、ColdSire 送达率、CaMeL 6 工具 OAuth 2.1 MCP 与服务端 `HitlSignedReceipt@0.3.0` 验签）。 |
+| **公开分发仓** *(本仓)* | [`weiyangzen/vuromat`](https://github.com/weiyangzen/vuromat) | **公开** · 商业二进制许可 + Apache-2.0（`specs/`, `verify-public/`） | 签名发行版、TUF 校验、`SECURITY.md`、开放 WIT 契约、公开 `IfcBroker` 定理规范与金丝雀审计脚本。 |
 
 ---
 
-## 核心特性
+## 分阶段交付路线（`Stage 1 -> Stage 2 -> Stage 3`）
 
-- **双平面虚拟矩阵（Dual-Plane Virtual Matrix）**：
-  - **Plane A（`VuroSurface`）**：基于 Apache-2.0 `gpui`/Vello 与 `.vuro -> Wasm32/WebGPU` 的 120 FPS 原生 GPU 面板，零 V8 开销。
-  - **Plane B（`CompatPane`）**：跨进程 OS 沙箱隔离的传统 Web 兼容窗格（`Seatbelt` / `seccomp-bpf + Landlock` / `AppContainer`），对本地钥匙串与邮件 Token 零可见，承诺 **48 小时 CVE 快速补丁 SLA**。
-- **反 CometJacking 零外泄安全内核**：
-  - **CaMeL 双 LLM 上下文硬隔离**：不可信网页 DOM 与外部邮件先经零工具、零网络权限的隔离阅读模型（支持 MLX/vLLM/GGUF 本地零出境运行）抽取类型化 Schema，再交给特权规划模型。
-  - **每轮出站 URL 污点防火墙**：阻断由受污染邮件或密钥动态拼装的 URL/DNS/Markdown 图片外泄。
-  - **硬件签名 HITL**：一切外部写操作（发信、转账、删除）必须提供 `payload_sha256` + TouchID / Passkey / YubiKey 硬件签名的 `HitlSignedReceipt`。
-- **解耦式本地优先 MailDeck**：通过 `ZenMail Client SPI v2` + OAuth 2.1 MCP 对接 `ZenMail`，并在零 JS、零网络的临时 OS 沙箱窗格内无损渲染 HTML 邮件正文。
-- **零回传离线许可（Zero-Phone-Home）**：支持离线 Ed25519 Flat 许可（离线模式 `egress_to_vendor == 0`）、企业 SAML/OIDC/SCIM 席位管理与一键全量导出。
+- **Stage 1 — 商业 Agentic 邮件工作台与 CaMeL 防火墙**：
+  - **1a（零切换阻力模式）**：无头不透明句柄 CaMeL MCP 代理 + 硬件 `ES256` TouchID / `Ed25519` YubiKey 菜单栏审批器，不换 Gmail/Superhuman/Apple Mail 即可当天接上 Claude Desktop / Cursor。
+  - **1b（原生极速模式）**：120 FPS 原生 `gpui` `MailDeck` + 本地加密 SQLite/FTS5（`<16 ms` 切线程）+ 零 JS 临时 OS WebView（macOS `WKWebView` `vuromail://` + `WKContentRuleListStore` + `allowsContentJavaScript = false`），正文由 `.vuro` 零 XSS 消毒器喂入。
+- **Stage 2 — 可验证双轨浏览器** *(达到 Stage 1 PMF：`>= 100` 周活工作区或 `>= $5,000 MRR` 后解锁)*：动态链接真 `libcef`（`CompatPane`）OS 沙箱隔离 + Airspace 合成器 + 48h CVE 补丁 SLA。
+- **Stage 3 — 开放标准 Wasm32/WebGPU 加速器** *(达到 Stage 2 `>= 1,000` WAU 后解锁)*：基于 `wasmtime` AOT 无 JIT 运行标准 `\0asm` `.vrb` 并在纯 Wasm 工作区冷卸载 `libcef` 至 `0 MB` RSS，同时所有应用仍在 Chrome/Safari/Firefox 上一致运行。
 
 ---
 
-## 发行版签名校验（`SHA256SUMS` + TUF）
+## 开放协议契约与公开验证套件（Apache-2.0 / CC0）
 
-从 [GitHub Releases](https://github.com/weiyangzen/vuromat/releases) 下载安装包后，请先验证完整性与签名：
-
-```bash
-# 1. 校验 SHA-256 摘要
-shasum -a 256 -c SHA256SUMS --ignore-missing
-
-# 2. 校验 Ed25519 / TUF 发布签名（公钥随首个 GA 发行版一并发布）
-# openssl pkeyutl -verify -pubin -inkey vuromat-release-ed25519.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
-
-# 3. macOS 验证 Apple Developer ID 公证票据
-spctl -a -vvv -t install VuroMat-*.dmg
-```
-
----
-
-## 开放协议契约与公开验证套件
-
-为保证生态互操作与第三方独立审计，以下目录按 **Apache-2.0 / CC0** 开源：
-
-- [`specs/SemanticMembrane.wit`](specs/SemanticMembrane.wit) — 跨进程 DOM/AXTree 语义差分与确定性坐标动作协议（与 `weiyangzen/vuro` `PLT-018` 对齐）。
-- [`specs/HitlSignedReceipt.wit`](specs/HitlSignedReceipt.wit) — 硬件签名 HITL 审批回执协议。
-- [`specs/AgentCapabilityManifest.wit`](specs/AgentCapabilityManifest.wit) — 最小权限 Agent 能力衰减清单协议。
-- [`verify-public/zero_phone_home_check.sh`](verify-public/zero_phone_home_check.sh) — 离线模式零供应商外联（`egress_to_vendor == 0`）独立验证脚本。
-- [`verify-public/cometjacking_benchmark_spec.md`](verify-public/cometjacking_benchmark_spec.md) — 对比 Chrome + Gmail + Perplexity Comet 的公开 `ABBA/BAAB`（`N=7`）评测规范。
+- [`specs/v0_3/HitlSignedReceipt.wit`](specs/v0_3/HitlSignedReceipt.wit) — 算法标记非对称 HITL 审批回执（Apple Secure Enclave `es256-se` P-256 + YubiKey/CI `ed25519`，与 `weiyangzen/vuro` 字节级一致）。
+- [`specs/v0_2/`](specs/v0_2/) — 冻结 `@0.2.0` 契约文件。
+- [`specs/IfcBroker_Theorem_Spec.md`](specs/IfcBroker_Theorem_Spec.md) — `(Integrity × Confidentiality)` 乘积格非外泄公开定理规范（含邮件 `subject`/`from` 显示名强制标为 `Integrity::UntrustedExternal`）。
+- [`verify-public/zero_phone_home_check.sh`](verify-public/zero_phone_home_check.sh) — 免 Root 跨 OS 内核级零回传审计脚本（macOS Seatbelt / Linux `unshare -Urn`），内建强制正对照金丝雀探针（`--self-test`）。
+- [`verify-public/cometjacking_benchmark_spec.md`](verify-public/cometjacking_benchmark_spec.md) — 可复现 `ABBA/BAAB`（`N >= 15`）公开基准与反 CometJacking 评测协议。
 
 ---
 
