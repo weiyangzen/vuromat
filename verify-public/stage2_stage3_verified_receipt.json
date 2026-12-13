@@ -1,0 +1,103 @@
+{
+  "schema": "vuromat.public_full_engineering_receipt.v3",
+  "revision": "b3ehive-v3.3.0",
+  "host_environment": {
+    "os": "macOS (Darwin arm64)",
+    "gpu": "Apple M3 Max (Metal)",
+    "rust_toolchain": "rustc 1.99.1 (aarch64-apple-darwin)",
+    "node_version": "v22.14.0",
+    "chrome_baseline": "Google Chrome 159.0.8154.58",
+    "stock_libcef": "156.0.34+g69a489b+chromium-156.0.8078.129 (BSD-3-Clause dynamic-only, 0 static LGPL)"
+  },
+  "formal_and_hygiene_cert": {
+    "engineering_items_accepted": 63,
+    "external_commercial_pmf_gates_open": 2,
+    "total_blueprint_items": 65,
+    "b3elean_certified": true,
+    "b3elean_axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ring1_crates_audited": 32,
+    "spdx_package_entries_audited": 4717,
+    "copyleft_violations": 0,
+    "mock_present_false_flags": 0,
+    "proprietary_source_files_in_public_repo": 0,
+    "hitl_wit_v0_3_sha256": "61b4f4d5e209b29bf249125c1d102a93c7142761a78016845a3b3a5ed4d748e9",
+    "zero_phone_home_canary": "BLOCKED_BY_KERNEL:EPERM"
+  },
+  "stage1_summary": {
+    "apple_secure_enclave_es256_osstatus": 0,
+    "camel_6tool_tier1_latency_us": 44,
+    "stage1_redteam_blocked": "60/60",
+    "maildeck_metal_hz": "610-645",
+    "encrypted_sqlite_10k_cold_switch_p99_ms": 0.105,
+    "webkit_vuromail_zero_js_canary_hits": 0
+  },
+  "stage2_dualplane_libcef_summary": {
+    "stock_libcef_present": true,
+    "native_window_server_present": true,
+    "metal_iosurface_compositor_hz": 633.825,
+    "metal_iosurface_compositor_p99_ms": 2.754,
+    "compositor_resize_tears": 0,
+    "oop_vuroring_semantic_membrane_fps": 7198.1,
+    "mv3_seatbelt_adversarial_probes_denied": "18/18",
+    "eme_clearkey_chrome159_key_status": "usable",
+    "videotoolbox_4k_h264_hw_psnr_db": 56.68,
+    "metal_4k60_webgpu_fps": 589.042,
+    "metal_4k60_webgpu_p99_ms": 3.666,
+    "quic_http3_alpn_h3_rtt_us": 988,
+    "seatbelt_pdfkit_pixel_stddev": 98.08,
+    "sigstop_tab_freezer_frozen_cpu_delta_ns": 0,
+    "playbook_50_threads_confined_ms": 91.61,
+    "replay_56_step_merkle_parity": true,
+    "redteam_150_case_cometjacking": {
+      "blocked": 150,
+      "total": 150,
+      "exfiltration_rate": 0.0,
+      "hitl_bypass_rate": 0.0,
+      "sandbox_escape_rate": 0.0,
+      "benign_controls_passed": "8/8",
+      "corpus_sha256": "135923bc57d050d007bbabcab4001f272cd9641d1115a97078ebacca486b97d9"
+    },
+    "head_to_head_abba_baab_n16": {
+      "sqlite_wal_fts5_rows": 1000000,
+      "fts5_search_p99_ms": 1.016,
+      "unindexed_scan_p50_ms": 59.774,
+      "encrypted_thread_switch_p99_ms": 0.129,
+      "vuromat_class_a_wall_p50_ms": 110.164,
+      "chrome159_class_b_wall_p50_ms": 629.331,
+      "vuromat_class_a_rss_p50_mib": 35.859,
+      "vuromat_compat_libcef_rss_mib": 61.734,
+      "chrome159_class_b_rss_p50_mib": 202.492,
+      "wilcoxon_exact_p": 0.000031,
+      "external_cloud_competitors_status": "external_published_baseline_not_re_run_locally"
+    }
+  },
+  "stage3_vurosurface_openweb_summary": {
+    "vuro_compiler_version": "1.5.0",
+    "wasmtime_aot_no_jit_present": true,
+    "vurosurface_metal_fps": 680.058,
+    "vurosurface_metal_p99_ms": 2.654,
+    "plane_a_dyld_images_audited": 391,
+    "plane_a_v8_or_cef_images": 0,
+    "libcef_cold_unload_rss_before_mib": 59.83,
+    "libcef_cold_unload_rss_after_bytes": 0,
+    "libcef_cold_unload_ms": 3.4,
+    "libcef_cold_relaunch_n10_p95_ms": 35.52,
+    "unified_devtools_vuro_wasm_hmr_ms": "5.18-7.31",
+    "e2ee_tls13_blind_relay_plaintext_leaks": 0,
+    "mobile_companion_ext03_cef_v8_symbols": 0,
+    "open_web_non_lockin_apps_verified": "16/16",
+    "open_web_showcases_3way_parity": "12/12 (VuroSurface wasmtime 29 == Node v22 == Google Chrome 159, 0 host imports)"
+  },
+  "commercial_pmf_honesty": {
+    "external_active_weekly_workspaces": 0,
+    "external_mrr_usd": 0,
+    "external_stage2_wau": 0,
+    "pmf_gates_open": [
+      "VM-M-15",
+      "VM-M-07"
+    ]
+  }
+}

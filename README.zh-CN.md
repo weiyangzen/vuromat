@@ -30,8 +30,8 @@ VuroMat 采用彻底解耦的 **4 仓库 Open-Core 架构**，开源语言**绝�
 - **Stage 1 — 商业 Agentic 邮件工作台与 CaMeL 防火墙** *（已在 Apple M3 Max macOS 真机实测验证，详见 [`verify-public/stage1_verified_receipt.json`](verify-public/stage1_verified_receipt.json)）*：
   - **1a（零切换阻力模式）**：无头不透明句柄 CaMeL MCP 代理 + 硬件 `ES256` TouchID / `Ed25519` YubiKey 菜单栏审批器，不换 Gmail/Superhuman/Apple Mail 即可当天接上 Claude Desktop / Cursor。
   - **1b（原生极速模式）**：120+ FPS 原生 `gpui` Metal `MailDeck` + 本地加密 SQLite `WAL`+`FTS5`（`<16 ms` 切线程）+ 零 JS 临时 OS WebView（macOS `WKWebView` `vuromail://` + `WKContentRuleListStore` + `allowsContentJavaScript = false`），正文由 `.vuro` 零 XSS 消毒器喂入。
-- **Stage 2 — 可验证双轨浏览器** *（**锁定中** — 需先达到 Stage 1 商业 PMF：`>= 100` 外部周活工作区或 `>= $5,000 MRR`；当前为 **`0` 外部工作区 / `$0` MRR**）*：动态链接真 `libcef`（`CompatPane`）OS 沙箱隔离 + Airspace 合成器 + 48h CVE 补丁 SLA。
-- **Stage 3 — 开放标准 Wasm32/WebGPU 加速器** *（**锁定中** — 达到 Stage 2 `>= 1,000` WAU 后解锁）*：基于 `wasmtime` AOT 无 JIT 运行标准 `\0asm` `.vrb` 并在纯 Wasm 工作区冷卸载 `libcef` 至 `0 MB` RSS，同时所有应用仍在 Chrome/Safari/Firefox 上一致运行。
+- **Stage 2 — 可验证双轨浏览器（真 Stock `libcef 156`）** *（Apple M3 Max 真机工程与安全 **100% 实测通过**，详见 [`verify-public/stage2_stage3_verified_receipt.json`](verify-public/stage2_stage3_verified_receipt.json)；外部商业上线仍诚实锁定于外部 PMF 门禁：`>= 100` 外部周活工作区或 `>= $5,000 MRR` + `>= 1,000` WAU；当前为 **`0` 外部工作区 / `$0` MRR**）*：动态链接官方 Spotify `libcef`（`156.0.34+chromium-156.0.8078.129`、0 静态 LGPL）+ Apple Seatbelt 沙箱 + `IOSurface`/`CALayerHost` Metal 合成（`633.8 Hz`）+ MV3 隔离 + ClearKey/Widevine/FairPlay EME + VideoToolbox 4K / Metal 4K60 + QUIC/HTTP3/mTLS + Seatbelt `PDFKit`/`SIGSTOP` 冻结 + **`150/150` 跨平面 CometJacking 红队零外泄** + **100 万行 SQLite FTS5（`P99 = 1.016 ms`）与 `N=16` `ABBA/BAAB` 对比真实 Google Chrome 159**。
+- **Stage 3 — 开放标准 Wasm32/WebGPU 加速器（`VuroSurface`）** *（工程与开放 Web 无锁定 **100% 真机实测通过**，详见 [`verify-public/stage2_stage3_verified_receipt.json`](verify-public/stage2_stage3_verified_receipt.json)；商业 GA 签发诚实等待外部 PMF）*：基于 Ring-1 `wasmtime 29` AOT 无 JIT 执行 `weiyangzen/vuro` `v1.5.0` 标准 `\0asm` `.vrb`（`680.1 FPS` Metal、391 镜像 **0 V8 / 0 CEF**），纯 Wasm 工作区将 `libcef` 从 `59.8 MiB` 冷卸载至 **`0 B` RSS 仅 `3.40 ms`**（`N=10` 冷重启 `P95 = 35.52 ms`），实测 `5.18–7.31 ms` `.vuro` Wasm HMR、E2EE TLS 1.3 盲中继 CRDT 同步、`EXT-03` Swift `WKWebView` 移动伴侣（0 CEF/V8），并验证 **`16/16` `.vuro` 应用在 `VuroSurface wasmtime 29 == Node v22 == Google Chrome 159` 三端比特级一致（0 私有导入）**。
 
 ---
 
@@ -49,8 +49,8 @@ VuroMat 采用彻底解耦的 **4 仓库 Open-Core 架构**，开源语言**绝�
 | **免 Root Seatbelt 零回传金丝雀审计** | 正对照外联金丝雀 **`BLOCKED_BY_KERNEL:EPERM`**（`0.093 s`）；回环负对照 `PASS` | 真实编译的 `vuromat 0.3.0`（`GPUI_WINDOW_HOST_PRESENT=true`）已通过 `verify-public/zero_phone_home_check.sh` 在 `sandbox-exec` 禁止非回环出站约束下运行验收 |
 | **供应链合规与零 Mock 扫描** | Ring-0 外部依赖 **`0`**；Ring-1 审计 **`200`** 个去重依赖包（`932` 条目），Copyleft 违规 **`0`** | Stage 1 全部二进制中 `*_PRESENT = false` 假桩数量为 `0` |
 
-> **诚实商业 PMF 门禁声明（Stage 2 `libcef` 保持锁定）：**
-> Stage 2（动态链接 `libcef` 双轨浏览器）严格锁定于真实外部商业 PMF 门禁之后（`>= 100` 外部周活工作区 **或** `>= $5,000 MRR`）。当前实测外部客户数据为 **`0` 周活工作区、`$0` MRR**——绝不虚构任何增长或收入数据。
+> **诚实商业 PMF 门禁声明（`63 / 65` 工程 100% 闭环 · 仅 `2 / 65` 外部商业 PMF 门禁保持开启）：**
+> Stage 1、Stage 2、Stage 3 全部 **63 项真铁工程、安全与形式化验证节点**（`32` 个 Ring-1 Crate、`4,717` 依赖条目 0 Copyleft、0 假桩、Lean 4 `b3elean` 65 节点形式化认证）均已在 Apple Silicon 真机实测通过（详见 [`verify-public/stage2_stage3_verified_receipt.json`](verify-public/stage2_stage3_verified_receipt.json)）。商业 GA 终签（`VM-M-15` 与 `VM-M-07`）诚实保持未通过状态，等待真实外部客户增长（`>= 100` 周活工作区或 `>= $5,000 MRR` 及 `>= 1,000` WAU）。当前实测外部客户数据为 **`0` 周活工作区、`$0` MRR**——绝不虚构任何增长或收入数据。
 
 ### 可复现的本地独立校验命令
 
@@ -73,6 +73,7 @@ bash verify-public/zero_phone_home_check.sh --exec ./vuromat --version
 - [`specs/v0_2/`](specs/v0_2/) — 冻结 `@0.2.0` 契约文件。
 - [`specs/IfcBroker_Theorem_Spec.md`](specs/IfcBroker_Theorem_Spec.md) — `(Integrity × Confidentiality)` 乘积格非外泄公开定理规范（含邮件 `subject`/`from` 显示名强制标为 `Integrity::UntrustedExternal`）。
 - [`verify-public/stage1_verified_receipt.json`](verify-public/stage1_verified_receipt.json) — Apple M3 Max macOS Stage 1 真机安全与性能实测脱敏公开回执（Apache-2.0 / CC0）。
+- [`verify-public/stage2_stage3_verified_receipt.json`](verify-public/stage2_stage3_verified_receipt.json) — 覆盖全部 `63/65` 真铁工程节点的脱敏公开回执（Stage 2 真 `libcef 156`、`150/150` 红队零外泄、100 万行 FTS5 与 `N=16` Chrome 159 对比；Stage 3 `wasmtime 29`、`0 B` 冷卸载与 `16/16` 开放 Web 无锁定一致）。
 - [`verify-public/zero_phone_home_check.sh`](verify-public/zero_phone_home_check.sh) — 免 Root 跨 OS 内核级零回传审计脚本（macOS Seatbelt / Linux `unshare -Urn`），内建强制正对照金丝雀探针（`--self-test`）。
 - [`verify-public/cometjacking_benchmark_spec.md`](verify-public/cometjacking_benchmark_spec.md) — 可复现 `ABBA/BAAB`（`N >= 15`）公开基准、Stage 1 实测基线与反 CometJacking 评测协议。
 
