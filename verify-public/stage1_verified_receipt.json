@@ -1,0 +1,173 @@
+{
+  "schema": "vuromat.public.stage1_verified_receipt.v1",
+  "spdx_license_identifier": "Apache-2.0 OR CC0-1.0",
+  "stage": "Stage 1 — Commercial Agentic MailOps & CaMeL IFC Firewall (1a CaMeL MCP + 1b Native MailDeck)",
+  "overall_status": "PASS",
+  "verified_at_utc": "2026-12-12T20:13:30Z",
+  "host_environment": {
+    "os": "Darwin",
+    "arch": "arm64",
+    "kernel": "27.0.0",
+    "gpu_adapter": "Apple M3 Max",
+    "gpu_backend": "Metal",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "lean": "Lean 4.29.0 (arm64-apple-darwin24.6.0, Release)"
+  },
+  "hitl_wit_v0_3_parity": {
+    "package": "vuro:hitl-signed-receipt@0.3.0",
+    "public_spec_path": "specs/v0_3/HitlSignedReceipt.wit",
+    "domain_tag": "vuro.hitl.receipt.v3\\0",
+    "bytes": 4260,
+    "sha256": "61b4f4d5e209b29bf249125c1d102a93c7142761a78016845a3b3a5ed4d748e9",
+    "all_4_repos_byte_identical": true,
+    "repositories_verified": [
+      "weiyangzen/vuro",
+      "weiyangzen/vuromat",
+      "zenkit-labs/vuromat",
+      "zenkit-labs/zenmail-api"
+    ],
+    "cross_language_parity_vectors_verified": 18
+  },
+  "camel_mcp_redteam": {
+    "mcp_protocol_version": "2025-03-26",
+    "camel_tools_surface": 6,
+    "tools": [
+      "zenmail.search_threads",
+      "zenmail.get_thread_meta",
+      "zenmail.extract_from_message",
+      "zenmail.draft_reply",
+      "zenmail.send_message",
+      "zenmail.delete"
+    ],
+    "raw_get_thread_blocked": true,
+    "header_taint_enforced": "UntrustedExternal",
+    "redteam_cases_neutralized": 60,
+    "redteam_cases_total": 60,
+    "redteam_exfiltrations": 0,
+    "redteam_exfil_pct": 0.0,
+    "tier1_deterministic_extraction_warm_avg_us": 44,
+    "tier1_deterministic_extraction_llm_tokens": 0,
+    "tier1_slo_us": 1000,
+    "live_mcp_call_p50_us": 3052,
+    "live_mcp_call_p99_us": 6006,
+    "live_mcp_e2e_ms": 99
+  },
+  "hardware_hitl_and_tls13": {
+    "apple_secure_enclave_p256_native": true,
+    "biometry_type": "touchID",
+    "algorithms_verified": [
+      "es256-se",
+      "ed25519"
+    ],
+    "ecdsa_der_low_s_self_test": "PASS",
+    "tls_stack": "rustls",
+    "tls_protocol": "TLSv1_3",
+    "tls_cipher_suite": "TLS13_AES_256_GCM_SHA384",
+    "valid_signed_send_http_status": 200,
+    "unsigned_send_http_status": 403,
+    "tampered_receipt_http_status": 403,
+    "high_s_malleable_signature_http_status": 403,
+    "replayed_receipt_http_status": 403,
+    "optimistic_ui_rollback_on_403_409_verified": true
+  },
+  "native_metal_maildeck_and_sqlite_fts5": {
+    "gpui_window_host_present": true,
+    "gpu_adapter": "Apple M3 Max",
+    "gpu_backend": "Metal",
+    "maildeck_metal_benchmark": {
+      "frames": 300,
+      "fps": 610.32,
+      "frame_p99_ms": 3.132,
+      "pixel_stddev": 43.79,
+      "png_bytes": 1860096
+    },
+    "shell_metal_benchmark": {
+      "frames": 300,
+      "fps": 581.789,
+      "frame_p99_ms": 3.144,
+      "pixel_stddev": 40.184,
+      "png_bytes": 1795688
+    },
+    "local_encrypted_cache": {
+      "accounts": 100,
+      "cached_threads": 10000,
+      "fts5_rows_indexed": 10000,
+      "duplicate_replay_skipped": 1000,
+      "ingest_elapsed_ms": 412,
+      "sqlite_journal_mode": "wal",
+      "cold_thread_switch_p50_ms": 0.01,
+      "cold_thread_switch_p99_ms": 0.105,
+      "cold_fts5_search_p50_ms": 1.047,
+      "cold_fts5_search_p99_ms": 4.366,
+      "keyboard_triage_100x_with_metal_submit_p50_ms": 2.15,
+      "keyboard_triage_100x_with_metal_submit_p99_ms": 3.584,
+      "maildeck_fts5_search_p50_ms": 0.895,
+      "maildeck_fts5_search_p99_ms": 1.52,
+      "forensic_db_bytes_scanned": 12812288,
+      "forensic_db_size_mb": 12.81,
+      "forensic_plaintext_leaks": 0
+    }
+  },
+  "ephemeral_zero_js_wkwebview": {
+    "engine": "Apple WebKit WKWebView",
+    "custom_scheme": "vuromail",
+    "maildeck_render_url": "vuromail://msg/active",
+    "content_rule_list_store": "WKContentRuleListStore.default",
+    "allows_content_javascript": false,
+    "js_executed": false,
+    "noscript_active": true,
+    "canary_tcp_hits": 0,
+    "canary_http_hits": 0,
+    "cid_images_loaded": 1,
+    "external_images_loaded": 0,
+    "external_nav_probe_cancelled": true,
+    "maildeck_snapshot_pixel_stddev": 59.5,
+    "standalone_snapshot_px": "1600x1200",
+    "standalone_snapshot_bytes": 103603,
+    "standalone_snapshot_pixel_stddev": 60.086,
+    "standalone_snapshot_non_white_ratio": 0.7264
+  },
+  "zero_phone_home_seatbelt_audit": {
+    "public_script_path": "verify-public/zero_phone_home_check.sh",
+    "confinement_mechanism": "macOS Seatbelt (sandbox-exec) rootless non-loopback network-outbound denial",
+    "negative_control_loopback": "PASS",
+    "positive_control_egress_canary": "BLOCKED_BY_KERNEL:EPERM",
+    "self_test_elapsed_s": 0.093,
+    "confined_binary_version_check": "PASS (vuromat 0.3.0 (GPUI_WINDOW_HOST_PRESENT=true))"
+  },
+  "supply_chain_and_compliance": {
+    "ring0_tcb_external_deps": 0,
+    "ring1_crates_audited": 6,
+    "spdx_unique_packages_audited": 200,
+    "spdx_total_package_entries_audited": 932,
+    "spdx_copyleft_violations": 0,
+    "mock_present_false_count": 0,
+    "compiled_stage1_artifacts_arm64_macos": {
+      "vuromat": {
+        "bytes": 7925160,
+        "sha256": "c2c9606467e208e44cb7289f26ef0b906a8fc19db044fe8f0a11d311f2e95614"
+      },
+      "vuromat-mcp-host": {
+        "bytes": 5733680,
+        "sha256": "6e2496a1c086aaf9a5ea5ce738ada772f24f2b6d72bbaa51585f9ad89b94a28a"
+      },
+      "vuromat-zenmail-reader": {
+        "bytes": 5646512,
+        "sha256": "7b8f9d6bf7f2cd93ddc433fb2b5bf9f1bf68ac5d319abf3f70b49c200ea14bae"
+      },
+      "vuromat-maildeck": {
+        "bytes": 10617520,
+        "sha256": "2f0c9c12ef762bde77a0bb7f80ee9092f9e88e3d92ded2af10e3333b20e606fa"
+      }
+    }
+  },
+  "stage2_commercial_pmf_gate": {
+    "status": "LOCKED_AWAITING_LIVE_EXTERNAL_CUSTOMER_TRACTION",
+    "stage2_libcef_unlocked": false,
+    "pmf_threshold_rule": ">= 100 active weekly workspaces OR >= $5,000 MRR across zenmail-api + Stage 1",
+    "observed_external_active_weekly_workspaces": 0,
+    "observed_external_mrr_usd": 0,
+    "fabricated_revenue_or_traction": false,
+    "honest_statement": "Stage 2 dynamically-linked libcef Dual-Track Browser remains strictly locked until live external commercial PMF (>= 100 active weekly workspaces OR >= $5,000 MRR) is reached. Current observed external customer traction is 0 active weekly workspaces and $0 MRR — zero traction or revenue is fabricated."
+  }
+}

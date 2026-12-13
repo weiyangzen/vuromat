@@ -27,21 +27,54 @@ VuroMat 采用彻底解耦的 **4 仓库 Open-Core 架构**，开源语言**绝�
 
 ## 分阶段交付路线（`Stage 1 -> Stage 2 -> Stage 3`）
 
-- **Stage 1 — 商业 Agentic 邮件工作台与 CaMeL 防火墙**：
+- **Stage 1 — 商业 Agentic 邮件工作台与 CaMeL 防火墙** *（已在 Apple M3 Max macOS 真机实测验证，详见 [`verify-public/stage1_verified_receipt.json`](verify-public/stage1_verified_receipt.json)）*：
   - **1a（零切换阻力模式）**：无头不透明句柄 CaMeL MCP 代理 + 硬件 `ES256` TouchID / `Ed25519` YubiKey 菜单栏审批器，不换 Gmail/Superhuman/Apple Mail 即可当天接上 Claude Desktop / Cursor。
-  - **1b（原生极速模式）**：120 FPS 原生 `gpui` `MailDeck` + 本地加密 SQLite/FTS5（`<16 ms` 切线程）+ 零 JS 临时 OS WebView（macOS `WKWebView` `vuromail://` + `WKContentRuleListStore` + `allowsContentJavaScript = false`），正文由 `.vuro` 零 XSS 消毒器喂入。
-- **Stage 2 — 可验证双轨浏览器** *(达到 Stage 1 PMF：`>= 100` 周活工作区或 `>= $5,000 MRR` 后解锁)*：动态链接真 `libcef`（`CompatPane`）OS 沙箱隔离 + Airspace 合成器 + 48h CVE 补丁 SLA。
-- **Stage 3 — 开放标准 Wasm32/WebGPU 加速器** *(达到 Stage 2 `>= 1,000` WAU 后解锁)*：基于 `wasmtime` AOT 无 JIT 运行标准 `\0asm` `.vrb` 并在纯 Wasm 工作区冷卸载 `libcef` 至 `0 MB` RSS，同时所有应用仍在 Chrome/Safari/Firefox 上一致运行。
+  - **1b（原生极速模式）**：120+ FPS 原生 `gpui` Metal `MailDeck` + 本地加密 SQLite `WAL`+`FTS5`（`<16 ms` 切线程）+ 零 JS 临时 OS WebView（macOS `WKWebView` `vuromail://` + `WKContentRuleListStore` + `allowsContentJavaScript = false`），正文由 `.vuro` 零 XSS 消毒器喂入。
+- **Stage 2 — 可验证双轨浏览器** *（**锁定中** — 需先达到 Stage 1 商业 PMF：`>= 100` 外部周活工作区或 `>= $5,000 MRR`；当前为 **`0` 外部工作区 / `$0` MRR**）*：动态链接真 `libcef`（`CompatPane`）OS 沙箱隔离 + Airspace 合成器 + 48h CVE 补丁 SLA。
+- **Stage 3 — 开放标准 Wasm32/WebGPU 加速器** *（**锁定中** — 达到 Stage 2 `>= 1,000` WAU 后解锁）*：基于 `wasmtime` AOT 无 JIT 运行标准 `\0asm` `.vrb` 并在纯 Wasm 工作区冷卸载 `libcef` 至 `0 MB` RSS，同时所有应用仍在 Chrome/Safari/Firefox 上一致运行。
+
+---
+
+## Stage 1 真机实测验证回执（`Apple M3 Max · macOS arm64`）
+
+以下结果全部于 `2026-12-12T20:13:30Z` 在真实 Apple M3 Max macOS 硬件（`Darwin arm64`、`rustc 1.99.1`、`Lean 4.29.0`）上实测产出。完整脱敏机器可读回执见 [`verify-public/stage1_verified_receipt.json`](verify-public/stage1_verified_receipt.json)（Apache-2.0 / CC0，不含任何内部路径或闭源源码）：
+
+| 验证维度 | 实测结果 | 说明 |
+|---|---|---|
+| **四仓字节级一致 `HitlSignedReceipt@0.3.0` WIT** | **`4,260` 字节**，SHA-256 `61b4f4d5e209b29bf249125c1d102a93c7142761a78016845a3b3a5ed4d748e9` | `weiyangzen/vuro`、`weiyangzen/vuromat`、`zenkit-labs/vuromat`、`zenkit-labs/zenmail-api` 四仓字节级一致；已通过 `18` 组跨语言签名/验签一致性测试向量 |
+| **CaMeL 6 工具 MCP 与实时红队对抗** | **`60 / 60` 全部拦截（`0%` 外泄率）**；Tier-1 确定性提取 **`44 µs`（`0` LLM token）** | 外部 MCP 禁用裸 `get_thread`；`subject`/`from` 邮件头强制标记 `UntrustedExternal`；实机 MCP `2025-03-26` 调用 `P50 = 3.052 ms`、`P99 = 6.006 ms`（端到端 `99 ms`） |
+| **硬件 HITL（`ES256` SE + `Ed25519`）与 TLS 1.3** | Apple Secure Enclave `P-256` low-S（`touchID`）+ `Ed25519` + 真实 `rustls` `TLSv1_3`（`TLS13_AES_256_GCM_SHA384`） | 合法硬件签名发信 `HTTP 200`；未签名、篡改载荷、High-S 可延展签名与重放回执均被拒绝（`HTTP 403`）；已验证 `403`/`409` 乐观 UI 自动回滚 |
+| **Apple M3 Max Metal `MailDeck` 与加密 SQLite `WAL`+`FTS5`** | **`610.32 FPS`**（300 帧基准，帧耗时 `P99 = 3.132 ms`，`pixel_stddev = 43.79`）；**`100` 账户 / `10,000` 线程**；冷切线程 **`P99 = 0.105 ms`**；100× 键盘分拣 + Metal 提交 **`P99 = 3.584 ms`**；FTS5 **`P99 = 1.520 ms`** | `GPUI_WINDOW_HOST_PRESENT=true`；对 `12.81 MB`（`12,812,288` 字节）加密 `.db` 执行取证扫描检出 **`0` 明文泄露**；主壳体 300 帧 Metal 基准 `581.789 FPS`（`pixel_stddev = 40.184`） |
+| **Apple WebKit `WKWebView` 零 JS 正文渲染** | **`0` TCP / `0` HTTP 金丝雀外联命中**；`pixel_stddev = 59.5`（独立 `1600×1200` 快照 `60.086`） | `vuromail://` 自定义协议 + `WKContentRuleListStore.default` + `allowsContentJavaScript = false`；`cid:` 内嵌图加载成功（`1`），外链图加载为 `0`，外部导航探针被拦截取消 |
+| **免 Root Seatbelt 零回传金丝雀审计** | 正对照外联金丝雀 **`BLOCKED_BY_KERNEL:EPERM`**（`0.093 s`）；回环负对照 `PASS` | 真实编译的 `vuromat 0.3.0`（`GPUI_WINDOW_HOST_PRESENT=true`）已通过 `verify-public/zero_phone_home_check.sh` 在 `sandbox-exec` 禁止非回环出站约束下运行验收 |
+| **供应链合规与零 Mock 扫描** | Ring-0 外部依赖 **`0`**；Ring-1 审计 **`200`** 个去重依赖包（`932` 条目），Copyleft 违规 **`0`** | Stage 1 全部二进制中 `*_PRESENT = false` 假桩数量为 `0` |
+
+> **诚实商业 PMF 门禁声明（Stage 2 `libcef` 保持锁定）：**
+> Stage 2（动态链接 `libcef` 双轨浏览器）严格锁定于真实外部商业 PMF 门禁之后（`>= 100` 外部周活工作区 **或** `>= $5,000 MRR`）。当前实测外部客户数据为 **`0` 周活工作区、`$0` MRR**——绝不虚构任何增长或收入数据。
+
+### 可复现的本地独立校验命令
+
+```bash
+# 1. 校验固定版本的 vuro:hitl-signed-receipt@0.3.0 WIT 摘要（预期：61b4f4d5e209b29bf249125c1d102a93c7142761a78016845a3b3a5ed4d748e9）
+shasum -a 256 specs/v0_3/HitlSignedReceipt.wit
+
+# 2. 运行免 Root 内核出站隔离与正对照金丝雀自检（macOS Seatbelt / Linux unshare -Urn）
+bash verify-public/zero_phone_home_check.sh --self-test
+
+# 3. 在内核强制 egress_to_vendor == 0 隔离下执行 VuroMat 二进制
+bash verify-public/zero_phone_home_check.sh --exec ./vuromat --version
+```
 
 ---
 
 ## 开放协议契约与公开验证套件（Apache-2.0 / CC0）
 
-- [`specs/v0_3/HitlSignedReceipt.wit`](specs/v0_3/HitlSignedReceipt.wit) — 算法标记非对称 HITL 审批回执（Apple Secure Enclave `es256-se` P-256 + YubiKey/CI `ed25519`，与 `weiyangzen/vuro` 字节级一致）。
+- [`specs/v0_3/HitlSignedReceipt.wit`](specs/v0_3/HitlSignedReceipt.wit) — 算法标记非对称 HITL 审批回执（Apple Secure Enclave `es256-se` P-256 + YubiKey/CI `ed25519`，与 `weiyangzen/vuro` 字节级一致，SHA-256 `61b4f4d5e209b29bf249125c1d102a93c7142761a78016845a3b3a5ed4d748e9`）。
 - [`specs/v0_2/`](specs/v0_2/) — 冻结 `@0.2.0` 契约文件。
 - [`specs/IfcBroker_Theorem_Spec.md`](specs/IfcBroker_Theorem_Spec.md) — `(Integrity × Confidentiality)` 乘积格非外泄公开定理规范（含邮件 `subject`/`from` 显示名强制标为 `Integrity::UntrustedExternal`）。
+- [`verify-public/stage1_verified_receipt.json`](verify-public/stage1_verified_receipt.json) — Apple M3 Max macOS Stage 1 真机安全与性能实测脱敏公开回执（Apache-2.0 / CC0）。
 - [`verify-public/zero_phone_home_check.sh`](verify-public/zero_phone_home_check.sh) — 免 Root 跨 OS 内核级零回传审计脚本（macOS Seatbelt / Linux `unshare -Urn`），内建强制正对照金丝雀探针（`--self-test`）。
-- [`verify-public/cometjacking_benchmark_spec.md`](verify-public/cometjacking_benchmark_spec.md) — 可复现 `ABBA/BAAB`（`N >= 15`）公开基准与反 CometJacking 评测协议。
+- [`verify-public/cometjacking_benchmark_spec.md`](verify-public/cometjacking_benchmark_spec.md) — 可复现 `ABBA/BAAB`（`N >= 15`）公开基准、Stage 1 实测基线与反 CometJacking 评测协议。
 
 ---
 
